@@ -114,6 +114,14 @@ class BundleTests(unittest.TestCase):
         self.assertFalse(b.ungrouped_name('Stromscore-vst'))
         self.assertFalse(b.ungrouped_name('Storyforge'))
 
+    def test_plugin_moved_to_special_group_may_leave_bundle(self):
+        previous = dict(plugins=[dict(repository='Arpeggiator-vst')])
+        with patch.object(b, 'repositories', return_value=[]):
+            self.assertEqual(b.snapshot(Path('.'), previous), ([], []))
+        previous = dict(plugins=[dict(repository='Voice-vst')])
+        with patch.object(b, 'repositories', return_value=[]), self.assertRaises(ValueError):
+            b.snapshot(Path('.'), previous)
+
     def test_every_repo_in_one_group_only(self):
         g = b.load_groups()
         self.assertFalse(g['bundle'] & g['spezial'] or g['bundle'] & g['versteckt'] or g['spezial'] & g['versteckt'])

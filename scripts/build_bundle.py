@@ -222,7 +222,11 @@ def previous_manifest(repo):
 
 
 def snapshot(out, previous=None):
-    known = {p['repository'] for p in (previous or {}).get('plugins', [])}
+    groups = load_groups()
+    # Bewusst in die Gruppe spezial/versteckt verschobene Plugins duerfen aus dem Bundle verschwinden;
+    # jedes andere verschwundene Plugin bleibt ein Fehler (Schutz vor versehentlichem Verlust).
+    known = {p['repository'] for p in (previous or {}).get('plugins', [])
+             if p['repository'].casefold() not in groups['spezial'] | groups['versteckt']}
     found, skipped = [], []
     for repo in sorted(repositories(), key=lambda r: r['name'].casefold()):
         name = repo['name']
