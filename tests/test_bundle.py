@@ -91,15 +91,32 @@ class BundleTests(unittest.TestCase):
             found, _ = b.snapshot(Path('.'))
         self.assertEqual(found[0]['repository'], 'unexpected')
 
-    def test_only_vst_named_repositories_are_bundled(self):
+    def test_only_bundle_group_is_bundled(self):
         rows = [dict(name=n, private=False, fork=False) for n in
-                ['Arpeggiator-vst', 'Moves-vst', 'Stromscore-vst', 'StromScore-VST', 'GIZMO64', 'Storyforge', 'StromschlagProductions.github.io']]
+                ['Arpeggiator-vst', 'Moves-vst', 'Stromscore-vst', 'StromScore-VST', 'GIZMO64', 'Storyforge',
+                 'StromschlagProductions.github.io', 'Neu-vst']]
         with patch.object(b, 'api', side_effect=lambda path: rows if 'page=1' in path else []):
-            names = [r['name'] for r in b.repositories()]
-        self.assertEqual(names, ['Arpeggiator-vst', 'Moves-vst'])
+            self.assertEqual([r['name'] for r in b.repositories()], ['Moves-vst'])
+            self.assertEqual([r['name'] for r in b.card_repositories()],
+                             ['Arpeggiator-vst', 'Moves-vst', 'Neu-vst'])
+        self.assertFalse(b.bundled_name('Arpeggiator-vst'))
+        self.assertTrue(b.special_name('Arpeggiator-vst'))
         self.assertFalse(b.bundled_name('Stromscore-vst'))
+        self.assertFalse(b.special_name('Stromscore-vst'))
         self.assertFalse(b.bundled_name('Some-Stromscore-VST-Fork'))
-        self.assertTrue(b.bundled_name('Dreamcatcher-VST'))
+        self.assertTrue(b.bundled_name('dreamcatcher-VST'))
+
+    def test_unlisted_vst_repo_is_published_nowhere(self):
+        self.assertFalse(b.bundled_name('Neu-vst'))
+        self.assertFalse(b.special_name('Neu-vst'))
+        self.assertTrue(b.ungrouped_name('Neu-vst'))
+        self.assertFalse(b.ungrouped_name('Moves-vst'))
+        self.assertFalse(b.ungrouped_name('Stromscore-vst'))
+        self.assertFalse(b.ungrouped_name('Storyforge'))
+
+    def test_every_repo_in_one_group_only(self):
+        g = b.load_groups()
+        self.assertFalse(g['bundle'] & g['spezial'] or g['bundle'] & g['versteckt'] or g['spezial'] & g['versteckt'])
 
     def test_stable_release_and_unique_asset(self):
         release = dict(draft=False, prerelease=True, published_at='now', assets=[])

@@ -56,28 +56,53 @@ def download(url, limit=MAX_ZIP):
     return data
 
 
-# Plugins in der Entwicklung: werden (noch) nicht ins Bundle aufgenommen, auch wenn sie schon ein Release haben.
-# Zum Freigeben den Eintrag entfernen.
-EXCLUDED_REPOSITORIES = {'Stromscore-vst'}
+GROUPS_FILE = Path(__file__).with_name('plugin_groups.json')
+
+
+def load_groups():
+    """Gruppenliste: bundle (Bundle-ZIP), spezial (eigene Rubrik, nicht im Bundle), versteckt (nie veroeffentlichen)."""
+    data = json.loads(GROUPS_FILE.read_text(encoding='utf-8'))
+    return {key: {n.casefold() for n in data.get(key, [])} for key in ('bundle', 'spezial', 'versteckt')}
 
 
 def bundled_name(name):
-    # Nur VST-Plugins: der Repo-Name muss "vst" enthalten (ohne Gross-/Kleinschreibung).
-    # Stromscore wird unabhaengig vom Namen nie veroeffentlicht.
+    # Nur Repos aus der Gruppe "bundle". Stromscore wird unabhaengig von der Liste nie veroeffentlicht.
     lowered = name.casefold()
-    return 'vst' in lowered and 'stromscore' not in lowered and name not in EXCLUDED_REPOSITORIES
+    return lowered in load_groups()['bundle'] and 'stromscore' not in lowered
 
 
-def repositories():
+def special_name(name):
+    lowered = name.casefold()
+    return lowered in load_groups()['spezial'] and 'stromscore' not in lowered
+
+
+def ungrouped_name(name):
+    """VST-Repo ohne Gruppeneintrag: wird nirgends veroeffentlicht, bis es einer Gruppe zugeordnet ist."""
+    lowered = name.casefold()
+    groups = load_groups()
+    return 'vst' in lowered and 'stromscore' not in lowered and not any(lowered in g for g in groups.values())
+
+
+def public_repositories():
     page = 1
     while True:
         rows = api(f'users/{OWNER}/repos?type=owner&per_page=100&page={page}')
         if not rows:
             return
-        yield from (r for r in rows if not r['private'] and not r['fork'] and bundled_name(r['name']))
+        yield from (r for r in rows if not r['private'] and not r['fork'])
         if len(rows) < 100:
             return
         page += 1
+
+
+def repositories():
+    yield from (r for r in public_repositories() if bundled_name(r['name']))
+
+
+def card_repositories():
+    """Repos, die eine Kachel auf der Startseite bekommen koennen: Bundle, Spezial und noch nicht zugeordnete VST-Repos."""
+    yield from (r for r in public_repositories()
+                if bundled_name(r['name']) or special_name(r['name']) or ungrouped_name(r['name']))
 
 
 def plugin_product(text):

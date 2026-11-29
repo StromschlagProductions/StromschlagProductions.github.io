@@ -11,9 +11,9 @@ on:
     types: [plugin-release]
   push:
     branches: [main]
-    paths: ['scripts/new_plugin_cards.py', 'scripts/build_bundle.py', 'tests/test_new_plugin_cards.py', '.github/workflows/plugin-cards.yml']
+    paths: ['scripts/new_plugin_cards.py', 'scripts/build_bundle.py', 'scripts/plugin_groups.json', 'tests/test_new_plugin_cards.py', '.github/workflows/plugin-cards.yml']
   pull_request:
-    paths: ['scripts/new_plugin_cards.py', 'scripts/build_bundle.py', 'tests/test_new_plugin_cards.py', '.github/workflows/plugin-cards.yml']
+    paths: ['scripts/new_plugin_cards.py', 'scripts/build_bundle.py', 'scripts/plugin_groups.json', 'tests/test_new_plugin_cards.py', '.github/workflows/plugin-cards.yml']
 permissions:
   contents: read
 concurrency:

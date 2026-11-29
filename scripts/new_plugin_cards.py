@@ -20,10 +20,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from build_bundle import OWNER, VENDOR, api, repositories
+from build_bundle import OWNER, VENDOR, api, card_repositories, ungrouped_name
 
 ARTICLE_MARKER = 'data-release-repo="{repo}"'
-PLUGINS_CLOSE = '</div><div class="plugin-quality"'
+PLUGINS_CLOSE = '</div><div class="special"'
+SPECIAL_START = '<div class="special"'
 BRANCH_PREFIX = 'plugin-card/'
 
 
@@ -136,7 +137,8 @@ def build_article(info, copy, image_url):
 
 
 def next_number(html_text):
-    nums = [int(m) for m in re.findall(r'<span class="num">(\d+)\s*/', html_text)]
+    main = html_text.split(SPECIAL_START, 1)[0]  # Spezial-Rubrik zaehlt separat
+    nums = [int(m) for m in re.findall(r'<span class="num">(\d+)\s*/', main)]
     return (max(nums) + 1) if nums else 1
 
 
@@ -191,6 +193,9 @@ def open_pr_for(repo_name, index_path):
     body = (
         f'Automatisch erzeugter Entwurf, weil `{repo_name}` ein gueltiges Release hat '
         f'(Tag `{info["tag"]}`, Produkt `{info["product"]}`), aber noch keine Kachel auf der Startseite.\n\n'
+        + ('**Noch keiner Gruppe zugeordnet:** bitte `scripts/plugin_groups.json` ergaenzen '
+           '(`bundle` = Hoerspiel-Plugin mit Kachel und Bundle, `spezial` = eigene Rubrik ohne Bundle, '
+           '`versteckt` = nicht veroeffentlichen). Ohne Eintrag kommt es nicht ins Bundle.\n\n' if ungrouped_name(repo_name) else '') +
         '**Bitte vor dem Merge pruefen:**\n'
         '- Kategorie-Nummer/-Label (`KATEGORIE PRUEFEN` ist nur ein Platzhalter)\n'
         '- Beschreibungstext (aus dem ersten Absatz des README geraten, nicht redigiert)\n'
@@ -210,7 +215,7 @@ def main():
     html_text = args.index.read_text(encoding='utf-8')
     listed = existing_card_repos(html_text)
     opened = 0
-    for repo in sorted(repositories(), key=lambda r: r['name'].casefold()):
+    for repo in sorted(card_repositories(), key=lambda r: r['name'].casefold()):
         name = repo['name']
         if name in listed or name == f'{OWNER}.github.io':
             continue

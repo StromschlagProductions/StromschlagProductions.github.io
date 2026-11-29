@@ -7,9 +7,9 @@ on:
     types: [plugin-release]
   push:
     branches: [main]
-    paths: ['scripts/build_bundle.py', 'tests/test_bundle.py', '.github/workflows/plugin-bundle.yml']
+    paths: ['scripts/build_bundle.py', 'scripts/plugin_groups.json', 'tests/test_bundle.py', '.github/workflows/plugin-bundle.yml']
   pull_request:
-    paths: ['scripts/build_bundle.py', 'tests/test_bundle.py', '.github/workflows/plugin-bundle.yml']
+    paths: ['scripts/build_bundle.py', 'scripts/plugin_groups.json', 'tests/test_bundle.py', '.github/workflows/plugin-bundle.yml']
 permissions:
   contents: read
 concurrency:

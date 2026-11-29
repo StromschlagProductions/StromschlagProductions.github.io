@@ -1,0 +1,22 @@
+{
+  "_hinweis": "Jedes oeffentliche Repo gehoert in genau eine Gruppe. bundle = Hoerspiel-Plugins (Bundle-ZIP und Hauptliste der Startseite), spezial = eigene Rubrik 'Spezial-Plugins' auf der Startseite, nicht im Bundle, versteckt = nie veroeffentlichen. Repos ohne Eintrag erscheinen weder im Bundle noch auf der Startseite.",
+  "bundle": [
+    "SpatialLab-vst",
+    "Locations-vst",
+    "Radiophone-vst",
+    "Dreamcatcher-vst",
+    "Doppelganger-vst",
+    "Gale-vst",
+    "Tumult-vst",
+    "Moves-vst"
+  ],
+  "spezial": [
+    "Arpeggiator-vst"
+  ],
+  "versteckt": [
+    "Stromscore-vst",
+    "GIZMO64",
+    "Storyforge",
+    "StromschlagProductions.github.io"
+  ]
+}
