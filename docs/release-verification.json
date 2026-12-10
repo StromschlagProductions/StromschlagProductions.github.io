@@ -1,0 +1,128 @@
+{
+  "plugins": [
+    {
+      "plugin": "Arpeggiator",
+      "version": "1.2",
+      "sha256": "106d2ed968e5b516d9e600f416197976cc74730defe75ff90e487b0f7617e530",
+      "asset": "Arpeggiator-v1.2-Windows-VST3.zip",
+      "bytes": 2849059,
+      "audio_class_ids": [
+        "ABCDEF019182FAEB5374726D41727067"
+      ],
+      "url": "https://github.com/StromschlagProductions/Arpeggiator-vst/releases/tag/v1.2",
+      "identity_preserved": true,
+      "bundle": false
+    },
+    {
+      "plugin": "Doppelganger",
+      "version": "2.4",
+      "sha256": "0dada16e4331eb3030223961bf346c6aaccaab7b820cadb8d40d23afc719babf",
+      "asset": "Doppelganger-v2.4-Windows-VST3.zip",
+      "bytes": 2967714,
+      "audio_class_ids": [
+        "ABCDEF019182FAEB5374726D44706767"
+      ],
+      "url": "https://github.com/StromschlagProductions/Doppelganger-vst/releases/tag/v2.4",
+      "identity_preserved": true,
+      "bundle": true
+    },
+    {
+      "plugin": "Dreamcatcher",
+      "version": "2.4",
+      "sha256": "5c1565ec170639dfd09dfdf2ab9ec1fbc1b4377da92e6230f0bc70c77cf20e4f",
+      "asset": "Dreamcatcher-v2.4-Windows-VST3.zip",
+      "bytes": 2852010,
+      "audio_class_ids": [
+        "ABCDEF019182FAEB5374726D44726D63"
+      ],
+      "url": "https://github.com/StromschlagProductions/Dreamcatcher-vst/releases/tag/v2.4",
+      "identity_preserved": true,
+      "bundle": true
+    },
+    {
+      "plugin": "Gale",
+      "version": "1.5",
+      "sha256": "1adf59b3560fc7b4835df66ff38cfe37c0b376aabfc512b334b06885099a193e",
+      "asset": "Gale-v1.5-Windows-VST3.zip",
+      "bytes": 2856473,
+      "audio_class_ids": [
+        "ABCDEF019182FAEB5374726D47616C65"
+      ],
+      "url": "https://github.com/StromschlagProductions/Gale-vst/releases/tag/v1.5",
+      "identity_preserved": true,
+      "bundle": true
+    },
+    {
+      "plugin": "Locations",
+      "version": "2.1",
+      "sha256": "82487904d6b2fe908a4b41ab7d0f89476b1983029c93970731d5efbfe93c0f33",
+      "asset": "Locations-v2.1-Windows-VST3.zip",
+      "bytes": 2848629,
+      "audio_class_ids": [
+        "ABCDEF019182FAEB5374726D4C6F6361"
+      ],
+      "url": "https://github.com/StromschlagProductions/Locations-vst/releases/tag/v2.1",
+      "identity_preserved": true,
+      "bundle": true
+    },
+    {
+      "plugin": "Moves",
+      "version": "1.5",
+      "sha256": "bd023aeed5caa72c92c815eba854e57236d362786f9c98a4a93755c0129a0b84",
+      "asset": "Moves-v1.5-Windows-VST3.zip",
+      "bytes": 13261899,
+      "audio_class_ids": [
+        "ABCDEF019182FAEB5374726D4D6F7665"
+      ],
+      "url": "https://github.com/StromschlagProductions/Moves-vst/releases/tag/v1.5",
+      "identity_preserved": true,
+      "bundle": true
+    },
+    {
+      "plugin": "Radiophone",
+      "version": "1.9",
+      "sha256": "f57a730ed0e86839f26250b55fc7cd26666fbea5ac3b8faa194e8e28f3ac09cf",
+      "asset": "Radiophone-v1.9-Windows-VST3.zip",
+      "bytes": 4231731,
+      "audio_class_ids": [
+        "ABCDEF019182FAEB5374726D52647068"
+      ],
+      "url": "https://github.com/StromschlagProductions/Radiophone-vst/releases/tag/v1.9",
+      "identity_preserved": true,
+      "bundle": true
+    },
+    {
+      "plugin": "SpatialLab",
+      "version": "1.5",
+      "sha256": "2d1e0fd20bb6b4572033e6edea40c654df8c413aff88916d9594bf722093644e",
+      "asset": "SpatialLab-v1.5-Windows-x64-VST3.zip",
+      "bytes": 18886272,
+      "audio_class_ids": [
+        "ABCDEF019182FAEB5374726D53704C62"
+      ],
+      "url": "https://github.com/StromschlagProductions/SpatialLab-vst/releases/tag/v1.5",
+      "identity_preserved": true,
+      "bundle": true
+    },
+    {
+      "plugin": "Tumult",
+      "version": "1.6",
+      "sha256": "d197050386cda7f9a9ca6b529354aef29aa4c4eb8a732eb2cf4ce4f2b117273e",
+      "asset": "Tumult-v1.6-Windows-VST3.zip",
+      "bytes": 5813391,
+      "audio_class_ids": [
+        "ABCDEF019182FAEB5374726D54756D75"
+      ],
+      "url": "https://github.com/StromschlagProductions/Tumult-vst/releases/tag/v1.6",
+      "identity_preserved": true,
+      "bundle": true
+    }
+  ],
+  "checks": [
+    "ZIP CRC and SHA256",
+    "Windows AMD64 module",
+    "version and manufacturer",
+    "audio class and parameter identity preserved",
+    "required Airwindows MIT notices"
+  ]
+}

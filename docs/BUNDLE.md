@@ -4,11 +4,11 @@ Die Homepage verlinkt ein vorab geprüftes Release-ZIP:
 
 https://github.com/StromschlagProductions/StromschlagProductions.github.io/releases/latest/download/Stromschlag-Audio-Plugin-Bundle.zip
 
-## Erkennung ohne feste Plugin-Liste
+## Auswahl über die Produktgruppen
 
-`scripts/build_bundle.py` listet alle öffentlichen, nicht geforkten Repositories des Kontos `StromschlagProductions` mit Pagination auf. Das funktioniert auch bei einem GitHub-Organisationskonto. Repositorynamen allein reichen nicht aus.
+`scripts/plugin_groups.json` bestimmt die Zugehörigkeit ausdrücklich. Nur Repositories in `bundle` werden aufgenommen. Der Bestand bleibt bei acht Hörspiel-Plugins: SpatialLab, Locations, Radiophone, Dreamcatcher, Doppelganger, Gale, Tumult und Moves. Arpeggiator steht in `spezial`, bleibt separat auf der Homepage und kommt nicht ins Bundle. Nicht zugeordnete und ausgeblendete Repositories werden nicht aufgenommen.
 
-Ein Kandidat benötigt ein veröffentlichtes stabiles Latest-Release, ein `CMakeLists.txt` am Release-Tag mit `juce_add_plugin`, VST3 und `COMPANY_NAME "Stromschlag Audio"`, sowie genau ein zum Produkt passendes Windows-VST3-ZIP. Drafts, Prereleases und nicht hochgeladene Assets werden ausgeschlossen. Neue Repositories mit denselben Konventionen werden ohne Konfigurationsänderung aufgenommen.
+`scripts/build_bundle.py` ermittelt die öffentlichen Repositories mit Pagination. Ein konfiguriertes Bundle-Produkt benötigt ein veröffentlichtes stabiles Latest-Release, ein `CMakeLists.txt` am Release-Tag mit `juce_add_plugin`, VST3 und `COMPANY_NAME "Stromschlag Audio"`, sowie genau ein zum Produkt passendes Windows-VST3-ZIP. Drafts, Prereleases und nicht hochgeladene Assets werden ausgeschlossen. Neue Produkte werden erst nach bewusster Zuordnung zu `bundle` aufgenommen.
 
 Vor Aufnahme werden sämtliche ZIP-Dateien vollständig gelesen (CRC), Dateigrößen und vorhandene GitHub-SHA256-Digests geprüft. Das direkt enthaltene VST3-Verzeichnis muss zum CMake-Produkt passen. `Contents/Resources/moduleinfo.json` muss Produkt, Release-Version, Hersteller `Stromschlag Audio` und gültige Audio-Module-Klassen ausweisen. Das eigentliche Modul unter `Contents/x86_64-win` muss eine Windows-PE-Datei für AMD64 sein. JUCE-Metadaten mit abschließenden Kommas werden unterstützt. Verzeichnisnamen und Audio-Class-IDs dürfen nicht kollidieren.
 
@@ -18,7 +18,7 @@ Ungeeignete neue Kandidaten werden mit Grund protokolliert. Repositories im letz
 
 ## Ablauf und Auslöser
 
-`.github/workflows/plugin-bundle.yml` prüft stündlich um Minute 17; GitHub kann geplante Läufe verzögern. Neue Versionen und neue Repositories werden beim nächsten Lauf erkannt. Außerdem sind `workflow_dispatch` und optional `repository_dispatch` mit Typ `plugin-release` vorhanden. Es werden keine Änderungen in den Plugin-Repositories und keine zusätzlichen Secrets benötigt.
+`.github/workflows/plugin-bundle.yml` prüft stündlich um Minute 17; GitHub kann geplante Läufe verzögern. Neue Versionen der konfigurierten Bundle-Produkte werden beim nächsten Lauf erkannt. Außerdem sind `workflow_dispatch` und optional `repository_dispatch` mit Typ `plugin-release` vorhanden. Es werden keine Änderungen in den Plugin-Repositories und keine zusätzlichen Secrets benötigt.
 
 Ein Fingerabdruck umfasst validierte Repositories, Release-/Asset-IDs, Dateinamen, Aktualisierungszeitpunkte, Prüfsummen und Builder-Code. Unveränderter Inhalt erzeugt kein neues Release. Ein geänderter Builder erzeugt ein neues, erneut geprüftes Paket. Derzeit werden auch bei unverändertem Bestand die Archive erneut geprüft; der lokale Cache spart innerhalb eines Arbeitsverzeichnisses Downloads. Flüchtige Actions-Runner beginnen ohne Cache.
 
@@ -52,6 +52,6 @@ Der letzte Befehl muss bei unveränderten Releases `UNCHANGED` ausgeben. Ohne `-
 
 Falls die automatische Veröffentlichung blockiert wird: Actions muss aktiviert sein; `main` muss der Default-Branch sein. Die Organisations-/Repository-Richtlinien müssen `contents: write` für den Job zulassen. Der spätere Heartbeat benötigt direkte Inhaltsänderungen auf `main`. Fehlende Rechte werden nicht durch einen PAT oder externen Dienst umgangen.
 
-## Plugins in der Entwicklung zurückhalten
+## Zugehörigkeit ändern
 
-Repos, die in `EXCLUDED_REPOSITORIES` (`scripts/build_bundle.py`) stehen, kommen nicht ins Bundle, auch wenn sie schon ein Release haben. Zum Freigeben den Eintrag entfernen; beim nächsten stündlichen Lauf ist das Plugin dabei.
+Für Änderungen die Gruppen in `scripts/plugin_groups.json` bearbeiten und die Website-/Bundle-Tests ausführen. Ein Repository gehört genau einer Gruppe an. Die getrennte Rubrik `spezial` ist keine Freigabe für das Bundle.
