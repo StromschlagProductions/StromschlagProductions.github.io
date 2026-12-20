@@ -60,15 +60,20 @@ GROUPS_FILE = Path(__file__).with_name('plugin_groups.json')
 
 
 def load_groups():
-    """Gruppenliste: bundle (Bundle-ZIP), spezial (eigene Rubrik, nicht im Bundle), versteckt (nie veroeffentlichen)."""
+    """Explicit groups; live and spezial are separate homepage sections outside the bundle."""
     data = json.loads(GROUPS_FILE.read_text(encoding='utf-8'))
-    return {key: {n.casefold() for n in data.get(key, [])} for key in ('bundle', 'spezial', 'versteckt')}
+    return {key: {n.casefold() for n in data.get(key, [])} for key in ('bundle', 'live', 'spezial', 'versteckt')}
 
 
 def bundled_name(name):
     # Nur Repos aus der Gruppe "bundle". Stromscore wird unabhaengig von der Liste nie veroeffentlicht.
     lowered = name.casefold()
-    return lowered in load_groups()['bundle'] and 'stromscore' not in lowered
+    groups = load_groups()
+    return lowered in groups['bundle'] and lowered not in groups['live'] and 'stromscore' not in lowered
+
+
+def live_name(name):
+    return name.casefold() in load_groups()['live'] and 'stromscore' not in name.casefold()
 
 
 def special_name(name):

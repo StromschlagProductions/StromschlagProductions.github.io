@@ -6,7 +6,7 @@ https://github.com/StromschlagProductions/StromschlagProductions.github.io/relea
 
 ## Auswahl über die Produktgruppen
 
-`scripts/plugin_groups.json` bestimmt die Zugehörigkeit ausdrücklich. Nur Repositories in `bundle` werden aufgenommen. Der Bestand bleibt bei acht Hörspiel-Plugins: SpatialLab, Locations, Radiophone, Dreamcatcher, Doppelganger, Gale, Tumult und Moves. Arpeggiator steht in `spezial`, bleibt separat auf der Homepage und kommt nicht ins Bundle. Nicht zugeordnete und ausgeblendete Repositories werden nicht aufgenommen.
+`scripts/plugin_groups.json` bestimmt die Zugehörigkeit ausdrücklich. Nur Repositories in `bundle` werden aufgenommen. Der Bestand bleibt bei acht Hörspiel-Plugins: SpatialLab, Locations, Radiophone, Dreamcatcher, Doppelganger, Gale, Tumult und Moves. Stromclip, Stromvoice, Stromfinal und Stromspacer stehen ausdrücklich in `live` und gehören ausschließlich in den eigenen Live-Series-Bereich. Sie bleiben vom Bundle und von der heuristischen Kartenentdeckung ausgeschlossen. Arpeggiator steht in `spezial`, bleibt separat auf der Homepage und kommt nicht ins Bundle. Nicht zugeordnete und ausgeblendete Repositories werden nicht aufgenommen.
 
 `scripts/build_bundle.py` ermittelt die öffentlichen Repositories mit Pagination. Ein konfiguriertes Bundle-Produkt benötigt ein veröffentlichtes stabiles Latest-Release, ein `CMakeLists.txt` am Release-Tag mit `juce_add_plugin`, VST3 und `COMPANY_NAME "Stromschlag Audio"`, sowie genau ein zum Produkt passendes Windows-VST3-ZIP. Drafts, Prereleases und nicht hochgeladene Assets werden ausgeschlossen. Neue Produkte werden erst nach bewusster Zuordnung zu `bundle` aufgenommen.
 
@@ -54,4 +54,4 @@ Falls die automatische Veröffentlichung blockiert wird: Actions muss aktiviert 
 
 ## Zugehörigkeit ändern
 
-Für Änderungen die Gruppen in `scripts/plugin_groups.json` bearbeiten und die Website-/Bundle-Tests ausführen. Ein Repository gehört genau einer Gruppe an. Die getrennte Rubrik `spezial` ist keine Freigabe für das Bundle.
+Für Änderungen die Gruppen in `scripts/plugin_groups.json` bearbeiten und die Website-/Bundle-Tests ausführen. Ein Repository gehört genau einer Gruppe an. Die getrennten Rubriken `live` und `spezial` sind keine Freigabe für das Bundle. Die acht Hörspiel-Produkte bleiben unverändert.
