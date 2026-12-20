@@ -1,0 +1,16 @@
+name: Homepage and Live-Series checks
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'assets/plugin-releases.js', 'assets/live-series.json', 'scripts/**', 'tests/**', '.github/workflows/live-series.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -v
+      - run: node tests/test_release_links.js

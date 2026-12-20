@@ -20,10 +20,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from build_bundle import OWNER, VENDOR, api, card_repositories, ungrouped_name
+from build_bundle import OWNER, VENDOR, api, card_repositories, ungrouped_name, special_name, live_name
 
 ARTICLE_MARKER = 'data-release-repo="{repo}"'
-PLUGINS_CLOSE = '</div><div class="special"'
+PLUGINS_CLOSE = '<!-- AUDIO-DRAMA-CARDS-END -->'
+SPECIAL_CLOSE = '<!-- SPECIAL-CARDS-END -->'
 SPECIAL_START = '<div class="special"'
 BRANCH_PREFIX = 'plugin-card/'
 
@@ -146,7 +147,19 @@ def gh(*args, **kwargs):
     return subprocess.run(['gh', *args], check=True, text=True, **kwargs)
 
 
+def insert_article(html_text, repo_name, article):
+    if live_name(repo_name):
+        raise ValueError('LIVE SERIES has its own verified release section')
+    marker = SPECIAL_CLOSE if special_name(repo_name) else PLUGINS_CLOSE
+    if html_text.count(marker) != 1:
+        raise ValueError('Unique card section marker missing')
+    return html_text.replace(marker, article + marker, 1)
+
+
 def open_pr_for(repo_name, index_path):
+    if live_name(repo_name):
+        print(f'SKIP {repo_name}: LIVE SERIES wird getrennt gepflegt')
+        return False
     branch = BRANCH_PREFIX + repo_name.lower()
     full_repo = f'{OWNER}/{OWNER}.github.io'
     existing = subprocess.run(
@@ -178,10 +191,11 @@ def open_pr_for(repo_name, index_path):
 
     article = build_article(info, copy, image).replace(
         'NN / KATEGORIE PRÜFEN', f'{next_number(html_text):02d} / KATEGORIE PRÜFEN')
-    if PLUGINS_CLOSE not in html_text:
-        print('SKIP: Einfuegestelle in index.html nicht gefunden (Layout geaendert?)')
+    try:
+        html_text = insert_article(html_text, repo_name, article)
+    except ValueError as error:
+        print(f'SKIP: {error}')
         return False
-    html_text = html_text.replace(PLUGINS_CLOSE, article + PLUGINS_CLOSE, 1)
     index_path.write_text(html_text, encoding='utf-8')
 
     gh('api', f'repos/{OWNER}/{OWNER}.github.io', '--jq', '.default_branch')  # fail fast if no access

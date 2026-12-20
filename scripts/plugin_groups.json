@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Jedes oeffentliche Repo gehoert in genau eine Gruppe. bundle = Hoerspiel-Plugins (Bundle-ZIP und Hauptliste der Startseite), spezial = eigene Rubrik 'Spezial-Plugins' auf der Startseite, nicht im Bundle, versteckt = nie veroeffentlichen. Repos ohne Eintrag erscheinen weder im Bundle noch auf der Startseite.",
+  "_hinweis": "Jedes oeffentliche Repo gehoert in genau eine Gruppe. bundle = acht Hoerspiel-Plugins im Bundle, live = eigener Live-Series-Bereich ohne Bundle, spezial = Spezial-Plugins ohne Bundle, versteckt = nie veroeffentlichen. Unzugeordnete Repos werden nicht aufgenommen.",
   "bundle": [
     "SpatialLab-vst",
     "Locations-vst",
@@ -18,5 +18,11 @@
     "GIZMO64",
     "Storyforge",
     "StromschlagProductions.github.io"
+  ],
+  "live": [
+    "Stromclip-vst",
+    "Stromvoice-vst",
+    "Stromfinal-vst",
+    "Stromspacer-vst"
   ]
 }
