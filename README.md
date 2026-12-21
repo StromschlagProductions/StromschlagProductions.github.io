@@ -12,3 +12,9 @@ Der eigene Bereich [Live-Series – Zero-Latency-Plugins](https://larseickstaedt
 `assets/plugin-releases.js` hält Version, Windows-/Source-/Prüfsummenlinks und Screenshot der Live-Karten gemeinsam aktuell. Unvollständige Releases, Drafts, Prereleases oder API-Fehler behalten die verifizierten statischen Links. Die bisherige Versionspflege der anderen Produktkarten bleibt erhalten. Die heuristische Kartenentdeckung ordnet keine Live-Produkte den Hörspiel-Karten zu; explizite Abschnittsmarker halten Hörspiel- und Spezialkarten getrennt.
 
 Prüfungen: `python -m unittest discover -s tests -v` und `node tests/test_release_links.js`.
+
+## Schrift der Homepage
+
+Die Homepage verwendet bevorzugt **Segoe UI**. In `index.html` steht `'Segoe UI'` im `body`-Font-Stack deshalb vor `system-ui` und `-apple-system`. Diese Reihenfolge bei künftigen Änderungen beibehalten, sofern keine ausdrückliche neue Gestaltungsvorgabe vorliegt. Größen, Abstände und Schriftschnitte der bestehenden Gestaltung bleiben davon unabhängig.
+
+Auf Geräten ohne installierte Segoe UI wird die jeweilige Systemschrift als Ersatz verwendet. Die Seite lädt dafür keine externe Schriftdatei.
