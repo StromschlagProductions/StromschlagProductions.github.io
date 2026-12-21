@@ -7,7 +7,16 @@
         typeof asset.browser_download_url === "string" && asset.browser_download_url.startsWith(origin);
     });
   }
+  function olderThan(tag, current) {
+    const parse = value => /^v\d+\.\d+(?:\.\d+)?$/.test(value || '') ? value.slice(1).split('.').map(Number) : null;
+    const a=parse(tag), b=parse(current);
+    if (!a || !b) return false;
+    for (let i=0;i<3;i++) {const x=a[i]||0,y=b[i]||0;if(x!==y)return x<y;}
+    return false;
+  }
   function updateLiveCard(link, card, repo, release) {
+    const shown=card.querySelector("[data-version-of]");
+    if(shown && olderThan(release.tag_name, shown.textContent.trim()))return;
     const product = card.getAttribute("data-live-product");
     const prefix = product + "-" + release.tag_name;
     const windows = uploadedAsset(release, repo, prefix + "-Windows-x64-VST3.zip");
@@ -24,6 +33,7 @@
     card.querySelector("a[data-source-repo]").href = source.browser_download_url;
     card.querySelector("a[data-checksums-repo]").href = checksums.browser_download_url;
     card.querySelector(".visual img").src = screenshot.browser_download_url;
+    card.querySelector(".visual img").alt = product + " " + release.tag_name + " – tatsächlicher Plugin-Editor";
     card.querySelector(".screenshot-link").href = screenshot.browser_download_url;
     const version = card.querySelector("[data-version-of]");
     version.textContent = release.tag_name;

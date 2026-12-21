@@ -47,6 +47,15 @@ class LiveSeriesSeparationTests(unittest.TestCase):
             self.assertFalse(cards.open_pr_for('Stromfinal-vst',Path('unused.html')))
 
 class LiveSeriesRenderingTests(unittest.TestCase):
+    def test_per_product_versions_keep_other_three_products_pinned(self):
+        with tempfile.TemporaryDirectory() as temp:
+            manifest=Path(temp)/'live.json';manifest.write_text(json.dumps({'products':[record(p) for p in LIVE]}))
+            tags=live.selected_tags(manifest,overrides=['Stromvoice=v1.1'])
+            self.assertEqual(tags,{'Stromclip':'v1.0','Stromvoice':'v1.1','Stromfinal':'v1.0','Stromspacer':'v1.0'})
+            records=[{**record(p),'version':tags[p]} for p in LIVE];manifest.write_text(json.dumps({'products':records}))
+            self.assertEqual(live.selected_tags(manifest),tags)
+            self.assertEqual(live.technical_version('v1.1'),'1.1.0')
+
     def test_actual_homepage_has_only_the_requested_product_order_and_bundle(self):
         root=Path(__file__).parents[1]
         manifest_path=root/'assets/live-series.json'

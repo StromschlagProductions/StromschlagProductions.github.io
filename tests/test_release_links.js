@@ -10,9 +10,9 @@ function release() {
     `${product}-v1.1-100.png`, `${product}-v1.1-BUILDINFO.json`, `${product}-v1.1-Testprotokoll.md`
   ].map(name => ({name, state:'uploaded', browser_download_url:base+name}))};
 }
-async function apply(data, live=true, reject=false) {
+async function apply(data, live=true, reject=false, current="v1.0") {
   const link={href:'verified-windows-v1.0',getAttribute:()=>repo,closest:()=>card};
-  const version={textContent:'v1.0',parentElement:{hidden:false}};
+  const version={textContent:current,parentElement:{hidden:false}};
   const source={href:'verified-source-v1.0'}, checksums={href:'verified-sha-v1.0'};
   const image={src:'https://example.test/verified-v1.0.png'}, screenshot={href:'verified-image-v1.0'};
   const elements={'a[data-source-repo]':source,'a[data-checksums-repo]':checksums,'.visual img':image,'.screenshot-link':screenshot,'[data-version-of]':version};
@@ -39,5 +39,8 @@ async function apply(data, live=true, reject=false) {
   const legacy=await apply(release(),false);
   assert.equal(legacy.windows,base+product+'-v1.1-Windows-x64-VST3.zip');assert.equal(legacy.version,'v1.1');
   assert.equal(legacy.source,'verified-source-v1.0');
+  const newerStatic=await apply(release(),true,true,'v1.1');
+  const stale=release();stale.tag_name='v1.0';stale.assets=stale.assets.map(a=>({...a,name:a.name.replaceAll('v1.1','v1.0'),browser_download_url:a.browser_download_url.replaceAll('v1.1','v1.0')}));
+  assert.deepEqual(await apply(stale,true,false,'v1.1'),newerStatic,'cached older API response cannot downgrade verified v1.1 card');
   console.log('PASS complete LIVE SERIES updates, atomic fallback for incomplete/draft/prerelease/foreign/API failure, and existing card updates');
 })().catch(error=>{console.error(error);process.exit(1);});
