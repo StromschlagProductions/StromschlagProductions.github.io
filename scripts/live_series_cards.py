@@ -112,8 +112,7 @@ def article(record,number,subtitle,description):
         f'<img loading="lazy" src="{e(record["screenshot"])}" alt="{e(product)} {e(record["version"])} – tatsächlicher Plugin-Editor" width="{record["screenshot_width"]}" height="{record["screenshot_height"]}"></a></div>'
         f'<div class="info"><span class="num">{number:02d} / LIVE SERIES</span><h3>{e(product)}</h3><p class="subtitle">{e(subtitle)}</p><p class="desc">{e(description)}</p>'
         f'<div class="buttons"><a class="btn primary" href="{e(record["windows"])}" data-release-repo="{e(repo)}">↓ Herunterladen</a>'
-        f'<a class="btn secondary" href="{e(record["source"])}" data-source-repo="{e(repo)}">Quellcode</a>'
-        f'<a class="btn secondary" href="{e(record["checksums"])}" data-checksums-repo="{e(repo)}">Prüfsummen</a>'
+        f'<a class="btn secondary" href="https://github.com/{e(OWNER)}/{e(repo)}">Details &amp; Quellcode</a>'
         f'<span class="version">Aktuelle Version<strong data-version-of="{e(repo)}">{e(record["version"])}</strong></span></div></div></article>')
 
 def section(records):
@@ -124,7 +123,7 @@ def section(records):
         '<p class="live-series-intro">'+INTRO+'</p><div class="plugins">\n'+cards+'\n</div></section>\n'+END)
 
 def update_index(text,records):
-    text=text.replace('src="assets/plugin-releases.js"','src="assets/plugin-releases.js?v=live-series-2"')
+    text=re.sub(r'src="assets/plugin-releases\.js(?:\?v=live-series-\d+)?"', 'src="assets/plugin-releases.js?v=live-series-3"', text)
     block=section(records)
     if START in text:
         if text.count(START)!=1 or text.count(END)!=1:raise ValueError('Ambiguous LIVE SERIES block')

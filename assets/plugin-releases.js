@@ -30,8 +30,6 @@
     if (!windows || !source || !checksums || !screenshot || !build || !tests) return;
     link.href = windows.browser_download_url;
     link.title = "Aktuelle Version " + release.tag_name + " – Windows x64 VST3 ZIP";
-    card.querySelector("a[data-source-repo]").href = source.browser_download_url;
-    card.querySelector("a[data-checksums-repo]").href = checksums.browser_download_url;
     card.querySelector(".visual img").src = screenshot.browser_download_url;
     card.querySelector(".visual img").alt = product + " " + release.tag_name + " – tatsächlicher Plugin-Editor";
     card.querySelector(".screenshot-link").href = screenshot.browser_download_url;

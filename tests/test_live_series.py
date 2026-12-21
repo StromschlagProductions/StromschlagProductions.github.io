@@ -74,7 +74,10 @@ class LiveSeriesRenderingTests(unittest.TestCase):
         self.assertFalse(manifest['bundle_members'])
         self.assertEqual([r['product'] for r in manifest['products']],LIVE)
         for record in manifest['products']:
-            for name in ['windows','source','checksums','screenshot']:self.assertIn(record[name],page)
+            for name in ['windows','screenshot']:self.assertIn(record[name],page)
+            self.assertIn(f'https://github.com/{bundle.OWNER}/{record["repository"]}">Details &amp; Quellcode</a>',page)
+            self.assertNotIn(record['source'],page)
+            self.assertNotIn(record['checksums'],page)
 
     def test_order_and_complete_static_downloads_between_existing_sections(self):
         page='EXISTING-EIGHT<!-- AUDIO-DRAMA-CARDS-END --></div><div class="special">ARPEGGIATOR</div>'
@@ -85,8 +88,10 @@ class LiveSeriesRenderingTests(unittest.TestCase):
         self.assertEqual(positions,sorted(positions))
         self.assertIn(live.INTRO,output)
         self.assertNotIn('Warmth',output)
-        self.assertEqual(output.count('data-source-repo='),4)
-        self.assertEqual(output.count('data-checksums-repo='),4)
+        self.assertNotIn('data-source-repo=',output)
+        self.assertNotIn('data-checksums-repo=',output)
+        self.assertEqual(output.count('>Details &amp; Quellcode</a>'),4)
+        self.assertEqual(output.count('<a class="btn '),8)
         self.assertEqual(output.count('data-release-repo='),4)
         self.assertEqual(live.update_index(output,[record(p) for p in LIVE]),output)
 
