@@ -6,7 +6,7 @@ from build_bundle import OWNER,api,download,validate_zip
 PRODUCTS=[
  ('Stromclip','Zero Latency Peak Clipper','Direkter Hard Clipper zur Begrenzung digitaler Sample-Spitzen.'),
  ('Stromvoice','Zero Latency Narrator Channel','Kanalzug für Sprache: beruhigt den Hintergrund, zähmt S-Laute und gleicht laute und leise Stellen aus. Mit zuschaltbarem Broadcast-Klang und Schutz vor Übersteuern.'),
- ('Stromfinal','Zero Latency Mix Finalizer','Automatischer Live-Finalizer mit materialabhängiger EQ-Anpassung und unabhängig dosierbarer Buskompression.'),
+ ('Stromfinal','Zero Latency Mix Finalizer','Der letzte Schliff für die fertige Musik: hört zu, passt den Klang an die Stilrichtung an und macht ihn offener, dichter und lauter.'),
  ('Stromspacer','Intelligent Dialogue Unmasking','Frequenzselektiver Platz für Sprache in Musik und Atmosphäre, gesteuert durch einen externen Sidechain.'),
 ]
 INTRO='Vier Werkzeuge für Live-Musik und Sprache – mit 0 Samples Zusatzlatenz. Für direkte Klangbearbeitung beim Sprechen, Spielen und Performen.'
