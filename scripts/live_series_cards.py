@@ -9,7 +9,7 @@ PRODUCTS=[
  ('Stromfinal','Zero Latency Mix Finalizer','Der letzte Schliff für die fertige Musik: hört zu, passt den Klang an die Stilrichtung an und macht ihn offener, dichter und lauter.'),
  ('Stromspacer','Intelligent Dialogue Unmasking','Frequenzselektiver Platz für Sprache in Musik und Atmosphäre, gesteuert durch einen externen Sidechain.'),
 ]
-INTRO='Vier Werkzeuge für Live-Musik und Sprache – mit 0 Samples Zusatzlatenz. Für direkte Klangbearbeitung beim Sprechen, Spielen und Performen.'
+INTRO='Vier Werkzeuge für Live-Musik und Sprache – mit 0 Samples Zusatzlatenz. Für direkte Klangbearbeitung ohne Performance-Beeinträchtigung beim LIVE Sprechen, Spielen und Performen.'
 START='<!-- LIVE-SERIES-START -->';END='<!-- LIVE-SERIES-END -->'
 
 def technical_version(tag):
