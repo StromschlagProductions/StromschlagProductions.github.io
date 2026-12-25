@@ -18,3 +18,9 @@ header .nav-social{display:inline-flex;gap:14px}
 }
 header .nav .nav-hoertalk{width:40px}
 header .nav-hoertalk i{width:40px;height:22px;background:currentColor;-webkit-mask:url(hoertalk.png) center/contain no-repeat;mask:url(hoertalk.png) center/contain no-repeat}
+/* Am Rechner bleibt die Leiste beim Scrollen oben stehen */
+@media(min-width:768px) and (min-height:600px){
+  html{scroll-padding-top:112px}
+  body>header{position:sticky;top:0;z-index:100;background:rgba(13,16,20,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+}
+@media(min-width:1140px) and (min-height:600px){html{scroll-padding-top:80px}}
