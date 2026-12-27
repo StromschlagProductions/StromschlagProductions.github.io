@@ -94,7 +94,7 @@ const waiting = new Map();
 function prepareWhisper() {
   const bar = $('whisper-state').querySelector('progress');
   state('whisper', 'busy', 'Wird geladen …'); bar.hidden = false;
-  worker = new Worker('worker.js?v=1', { type: 'module' });
+  worker = new Worker('worker.js?v=2', { type: 'module' });
   worker.onerror = () => { bar.hidden = true; settled.whisper = true; ready(); state('whisper', 'error', 'Whisper ließ sich nicht starten. Lade die Seite bitte einmal neu.'); };
   worker.onmessage = ({ data }) => {
     if (data.type === 'progress') { bar.value = data.loaded / data.total * 100; state('whisper', 'busy', `Wird geladen: ${Math.round(data.loaded / 1e6)} von ${Math.round(data.total / 1e6)} MB`); }

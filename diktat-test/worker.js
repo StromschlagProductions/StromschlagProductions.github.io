@@ -36,7 +36,8 @@ onmessage = async ({ data }) => {
     }
     postMessage({ type: 'failed', problem });
   } else if (data.type === 'take') {
-    try { const { text } = await recognize(data.audio, options); postMessage({ type: 'text', id: data.id, text: text.trim() }); }
+    try { const long = data.audio.length > 29 * 16000 ? { chunk_length_s: 30, stride_length_s: 5 } : {};
+      const { text } = await recognize(data.audio, { ...options, ...long }); postMessage({ type: 'text', id: data.id, text: text.trim() }); }
     catch (error) { postMessage({ type: 'text', id: data.id, error: String(error?.message ?? error) }); }
   }
 };

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1b2127">
+<title>Entwurf Diktieren · STROMSCRIPT</title>
+<style>
+@font-face{font-family:CP;src:url(CourierPrime-Regular.ttf)}
+@font-face{font-family:CP;font-weight:700;src:url(CourierPrime-Bold.ttf)}
+@font-face{font-family:CP;font-style:italic;src:url(CourierPrime-Italic.ttf)}
+:root{color-scheme:dark;--shell:#1b2127;--deep:#12171c;--line:#39434d;--text:#edf1f4;--muted:#aab4be;--gold:#d9a441;--live:#e0594f;--ok:#58b98a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template:52px minmax(0,1fr) auto/minmax(0,1fr) 320px;background:var(--deep);color:var(--text);font:16px/1.45 Inter,"Segoe UI",system-ui,sans-serif}
+button{min-height:44px;padding:6px 16px;border:1px solid #4b5763;border-radius:7px;background:#28313a;color:var(--text);font:inherit;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--gold)}select{min-height:44px;max-width:230px;padding:6px 10px;border:1px solid #4b5763;border-radius:7px;background:#28313a;color:var(--text);font:inherit}button:disabled{opacity:.45;cursor:default}
+button.main{border-color:var(--ok);background:#1f5a43;font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--shell);border-bottom:1px solid var(--line)}
+header strong{letter-spacing:-.04em;font-size:19px}header span{color:var(--muted)}
+#stage{position:relative;overflow:auto;overflow-anchor:none;background:#20262c;scrollbar-width:thin}
+#paper{position:relative;width:min(860px,100% - 32px);margin:24px auto 0;padding:70px 90px 75vh;background:#fff;color:#111;font:18px/1.35 CP,"Courier New",monospace}
+#paper p{position:relative;margin:0 0 17px;outline:0;white-space:pre-wrap;overflow-wrap:break-word}
+#paper .head{font-weight:700;text-decoration:underline;margin-top:34px}#paper .head:first-child{margin-top:0}
+#paper .atmo{color:#007a1f}#paper .sfx{color:#c00000}#paper .musik{color:#7a1fa2}
+#paper .role{margin:0 19%;text-align:center;font-weight:700}
+#paper .say{margin-inline:19%}
+#paper .role::before,#paper .role::after{content:attr(data-no);position:absolute;left:calc(-46px - 30.6%);font-weight:400}#paper .role::after{left:auto;right:calc(-46px - 30.6%)}
+#paper .after{opacity:.38}
+#paper [contenteditable]:focus{background:#eef4ff}
+#caret{height:24px;margin:0 0 17px;border-top:2px dashed #c9a45a;color:#8a6a26;font:15px/24px Inter,"Segoe UI",sans-serif;text-align:center}
+.live{background:#fff3cf;box-shadow:-10px 0 0 #fff3cf,10px 0 0 #fff3cf}
+.live.say,.live.atmo,.live.sfx,.live.musik{color:#6d6656!important}
+.live .wait{font-style:italic;color:#8b8370}
+.done{animation:done 1.4s}@keyframes done{from{background:#cfeedd}to{background:transparent}}
+aside{overflow:auto;padding:16px;background:var(--shell);border-left:1px solid var(--line)}
+aside h2{margin:0 0 4px;font-size:18px}aside p{margin:0 0 14px;color:var(--muted)}
+aside label{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}aside input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--ok)}
+aside label:has(:checked) span{color:var(--muted);text-decoration:line-through}
+footer{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 22px;align-items:center;padding:12px 16px 14px;background:var(--shell);border-top:2px solid var(--gold)}
+#say{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:26px;font-size:18px}
+#dot{width:12px;height:12px;border-radius:50%;background:#5b6670}.rec #dot{background:var(--live)}
+#level{width:130px;height:8px;border-radius:4px;background:#0c1014;overflow:hidden}#level i{display:block;width:0;height:100%;background:var(--ok)}
+.keys{display:flex;flex-wrap:wrap;gap:8px}.keys button{display:flex;align-items:center;gap:9px;min-height:50px;touch-action:none;user-select:none}
+kbd{display:grid;place-items:center;min-width:30px;height:30px;padding:0 7px;border:1px solid #66727e;border-bottom-width:3px;border-radius:5px;background:#11161b;font:600 17px Inter,"Segoe UI",sans-serif}
+.keys .next{border:2px solid var(--gold)}.keys .on{border-color:var(--live);background:#5c211d}
+#kinds{border-left:1px solid var(--line);padding-left:22px}
+#start{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#0b0f13d9;z-index:5}
+#start>div{width:min(620px,100%);max-height:100%;overflow:auto;padding:26px 28px;border:1px solid var(--line);border-radius:12px;background:var(--shell)}
+#start h1{margin:0 0 10px;font-size:26px}#start p,#start li{margin:0 0 10px}#start ul{margin:0 0 14px;padding-left:22px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+progress{width:100%;height:10px;accent-color:var(--gold)}
+[hidden]{display:none!important}
+@media(max-width:1000px){body{grid-template-columns:minmax(0,1fr)}aside{display:none}#paper{padding-inline:64px}footer{grid-template-columns:1fr}#kinds{border:0;padding:0}#paper .say,#paper .role{margin-inline:8%}#paper .role::before{left:calc(-46px - 9.5%)}#paper .role::after{right:calc(-46px - 9.5%)}}
+@media(max-width:600px){#paper{padding-inline:44px;font-size:16px}#paper .role::before{left:calc(-32px - 9.5%)}#paper .role::after{right:calc(-32px - 9.5%)}header span{display:none}}
+</style>
+</head>
+<body>
+<header><strong>STROMSCRIPT</strong><span>Entwurf zum Ausprobieren. Hier wird nichts gespeichert.</span></header>
+<div id="stage"><div id="paper"></div></div>
+<aside aria-label="Ideenpool"><h2>Ideenpool · Szene 7</h2><p>Was in der Szene passieren soll</p>
+<label><input type="checkbox"><span>Elmar will umkehren, Darius nicht. Beide hören das Klopfen, aber jeder erklärt es anders.</span></label>
+<label><input type="checkbox"><span>Das Klopfen antwortet, als Darius dreimal gegen den Fels schlägt.</span></label>
+<label><input type="checkbox"><span>Mara meldet sich über Funk. Sie steht oben und hört es auch.</span></label>
+<label><input type="checkbox"><span>Die Lampe geht aus. Schluss der Szene im Dunkeln.</span></label></aside>
+<footer id="dock">
+ <div id="say"><i id="dot"></i><div id="level" aria-hidden="true"><i></i></div><span id="status" role="status"></span></div>
+ <div class="keys" id="roles"></div><div class="keys" id="kinds"></div>
+ <div class="row"><select id="mic" aria-label="Mikrofon" hidden></select><button id="undo" disabled>Letzten Take zurücknehmen</button></div>
+</footer>
+<div id="start"><div>
+ <h1>So könnte Diktieren aussehen</h1>
+ <ul><li>Dein Text erscheint schon beim Sprechen, direkt im Skript an der Schreibstelle.</li><li>Die Schreibstelle bleibt immer auf gleicher Höhe. Darüber siehst du, was zuletzt gesagt wurde.</li><li>Unten liegen die Rollen der Szene auf den Tasten. Die umrandete ist wahrscheinlich als Nächste dran.</li></ul>
+ <p id="progress-text">Mit Mikrofon wird Whisper benutzt. Es liegt noch vom Test auf diesem Rechner, falls du es nicht entfernt hast.</p><progress id="bar" max="100" value="0" hidden></progress>
+ <div class="row"><button id="with" class="main">Mit Mikrofon ausprobieren</button><button id="look">Nur ansehen, ohne Mikrofon</button></div>
+</div></div>
+<script type="module" src="entwurf.js?v=1"></script>
+</body>
+</html>
