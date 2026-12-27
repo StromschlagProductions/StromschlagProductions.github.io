@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101318">
+<title>Diktat-Test · STROMSCRIPT</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1116;--panel:#171d24;--line:#313a44;--text:#f1f0ed;--muted:#abb4bf;--accent:#d9aa72;--ok:#58b98a;--rec:#e0594f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 20px 80px}
+h1{margin:0 0 6px;font-size:32px;letter-spacing:-.02em}
+h2{margin:0 0 12px;font-size:21px}
+p{margin:0 0 12px}.muted{color:var(--muted)}
+section{margin-top:22px;padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+button,select{min-height:44px;padding:8px 18px;border:1px solid #4a5663;border-radius:8px;background:#232c36;color:var(--text);font:inherit;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+button.main{border-color:var(--ok);background:#1f5a43;font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.state{padding:12px 14px;border-left:4px solid var(--line);background:#11161c}
+.state[data-state=ready]{border-color:var(--ok)}.state[data-state=busy]{border-color:var(--accent)}.state[data-state=error]{border-color:var(--rec)}
+.state strong{display:block}
+progress{width:100%;height:10px;accent-color:var(--accent)}
+#level{flex:1 1 180px;height:12px;border-radius:6px;background:#0b0f13;overflow:hidden}
+#level i{display:block;width:0;height:100%;background:var(--ok)}
+#sentence{margin:6px 0 16px;padding:18px 20px;border-radius:8px;background:#fff;color:#111;font:20px/1.45 "Courier Prime","Courier New",monospace}
+#sentence .who{display:block;font-weight:700;text-align:center}
+#sentence .hint{display:block;text-align:center;font-style:italic}
+#sentence .say{display:block;text-align:center}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.keys button{min-height:74px;padding:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.keys b{display:block;font-size:24px;line-height:1.2}
+.keys button.next{border:2px solid var(--accent)}
+.keys button.on{border-color:var(--rec);background:#5c211d}
+#now{min-height:28px;margin-top:14px;font-weight:600}
+.take{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.take header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.take header button{min-height:36px;padding:4px 14px}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pair>div{padding:14px 16px}.pair>div+div{border-left:1px solid var(--line)}
+.engine{color:var(--muted)}.result{min-height:52px;margin:6px 0;font:19px/1.45 "Courier Prime","Courier New",monospace;overflow-wrap:anywhere}
+.result.off{color:var(--muted);font-style:italic}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+[hidden]{display:none!important}
+@media(max-width:760px){.states,.pair{grid-template-columns:1fr}.pair>div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Diktat-Test</h1>
+<p class="muted">Zwei Spracherkennungen hören gleichzeitig zu. So siehst du, welche dich besser versteht. Deine Skripte bleiben unberührt, und deine Aufnahmen bleiben auf diesem Rechner, solange du nicht selbst den Google-Server wählst.</p>
+
+<section id="setup">
+ <h2>1. Einmal vorbereiten</h2>
+ <p>Erlaube das Mikrofon, wenn Chrome danach fragt. Beim ersten Mal werden rund 560 MB geladen, danach startet die Seite schnell. Sobald beide bereit sind, geht es weiter.</p>
+ <div class="row"><button id="prepare" class="main">Vorbereiten</button><select id="mic" aria-label="Mikrofon" hidden></select><div id="level" hidden aria-label="Pegel"><i></i></div></div>
+ <div class="states">
+  <div class="state" id="chrome-state"><strong>Chrome</strong><span>Noch nicht vorbereitet</span><p hidden><button id="cloud">Mit Google-Server testen</button></p></div>
+  <div class="state" id="whisper-state"><strong>Whisper</strong><span>Noch nicht vorbereitet</span><progress max="100" value="0" hidden></progress></div>
+ </div>
+</section>
+
+<section id="speak" hidden>
+ <h2 id="speak-title">2. Vorlesen</h2>
+ <p>Halte die umrandete Taste gedrückt, sprich den Text und lass wieder los. Das geht mit der Tastatur oder mit der Maus.</p>
+ <div id="sentence" aria-live="polite"></div>
+ <div class="keys" id="keys"></div>
+ <p id="now" role="status"></p>
+ <div class="row"><button id="skip">Überspringen</button><button id="back">Letzten Text noch mal</button></div>
+</section>
+
+<section id="summary" hidden>
+ <h2>Zwischenstand</h2>
+ <table><thead><tr><th></th><th>Chrome</th><th>Whisper</th></tr></thead><tbody></tbody></table>
+ <p class="row" style="margin-top:16px"><button id="copy" class="main">Ergebnis kopieren</button><span id="copied" role="status"></span></p>
+ <p class="muted">Füge das kopierte Ergebnis in unseren Chat ein, dann werte ich es aus.</p>
+</section>
+<div id="takes"></div>
+</main>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
