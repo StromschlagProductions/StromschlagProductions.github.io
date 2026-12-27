@@ -36,7 +36,7 @@ onmessage = async ({ data }) => {
     }
     postMessage({ type: 'failed', problem });
   } else if (data.type === 'take') {
-    try { const long = data.audio.length > 29 * 16000 ? { chunk_length_s: 30, stride_length_s: 5 } : {};
+    try { const long = data.audio.length > 29 * 16000 ? { chunk_length_s: 30, stride_length_s: 5 } : { max_new_tokens: Math.min(400, 20 + Math.ceil(data.audio.length / 16000 * 10)) }; // never more text than anyone can say; stops endless repetition
       const { text } = await recognize(data.audio, { ...options, ...long }); postMessage({ type: 'text', id: data.id, text: text.trim() }); }
     catch (error) { postMessage({ type: 'text', id: data.id, error: String(error?.message ?? error) }); }
   }

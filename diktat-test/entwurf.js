@@ -61,7 +61,7 @@ async function openMicrophone() {
 const listen = id => navigator.mediaDevices.getUserMedia({ audio: { deviceId: id ? { exact: id } : undefined, channelCount: 1, echoCancellation: false } });
 function loadWhisper() {
   return new Promise((done, fail) => {
-    worker = new Worker('worker.js?v=2', { type: 'module' }); worker.onerror = () => fail(Error('Whisper ließ sich nicht starten.'));
+    worker = new Worker('worker.js?v=3', { type: 'module' }); worker.onerror = () => fail(Error('Whisper ließ sich nicht starten.'));
     worker.onmessage = ({ data }) => {
       if (data.type === 'progress') { $('bar').hidden = false; $('bar').value = data.loaded / data.total * 100; $('progress-text').textContent = `Whisper wird geladen: ${Math.round(data.loaded / 1e6)} von ${Math.round(data.total / 1e6)} MB`; }
       if (data.type === 'warm') { $('bar').hidden = true; $('progress-text').textContent = 'Whisper wird gestartet …'; }
