@@ -35,8 +35,14 @@ header strong{letter-spacing:-.04em;font-size:19px}header span{color:var(--muted
 .live.say,.live.atmo,.live.sfx,.live.musik{color:#6d6656!important}
 .live .wait{font-style:italic;color:#8b8370}
 .done{animation:done 1.4s}@keyframes done{from{background:#cfeedd}to{background:transparent}}
-aside{overflow:auto;padding:16px;background:var(--shell);border-left:1px solid var(--line)}
-aside h2{margin:0 0 4px;font-size:18px}aside p{margin:0 0 14px;color:var(--muted)}
+aside{overflow:auto;padding:0 16px 16px;background:var(--shell);border-left:1px solid var(--line)}
+.tabs{position:sticky;top:0;display:flex;gap:4px;margin:0 -16px 14px;padding:8px 12px 0;background:var(--shell);border-bottom:1px solid var(--line);z-index:1}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted)}.tabs [aria-selected=true]{border-color:var(--gold);color:var(--text);font-weight:600}
+aside h2{margin:18px 0 6px;font-size:16px}aside p{margin:0 0 10px;color:var(--muted)}
+.cast{display:flex;align-items:center;gap:8px;min-height:50px;padding:4px 0;border-top:1px solid var(--line)}.cast .name{flex:1;overflow-wrap:anywhere}
+.cast button{min-width:44px;padding:4px 8px}.cast button.name{border-color:transparent;background:none;text-align:left}.cast button.name:hover{border-color:var(--gold)}
+#new-role{width:100%;min-height:44px;margin-top:12px;padding:8px 12px;border:1px solid #4b5763;border-radius:7px;background:#11161b;color:var(--text);font:inherit}
+#model{margin:0 0 14px;padding:12px 14px;border-radius:8px;background:#12171c}#model p:last-child{margin-bottom:0}
 aside label{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}aside input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--ok)}
 aside label:has(:checked) span{color:var(--muted);text-decoration:line-through}
 footer{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 22px;align-items:center;padding:12px 16px 14px;background:var(--shell);border-top:2px solid var(--gold)}
@@ -57,24 +63,32 @@ progress{width:100%;height:10px;accent-color:var(--gold)}
 </style>
 </head>
 <body>
-<header><strong>STROMSCRIPT</strong><span>Entwurf zum Ausprobieren. Hier wird nichts gespeichert.</span></header>
+<header><strong>STROMSCRIPT</strong><span>Entwurf zum Ausprobieren. Hier wird nichts gespeichert.</span><button id="scene" style="margin-left:auto;min-height:38px">Neue, leere Szene zeigen</button></header>
 <div id="stage"><div id="paper"></div></div>
-<aside aria-label="Ideenpool"><h2>Ideenpool · Szene 7</h2><p>Was in der Szene passieren soll</p>
+<aside aria-label="Seitenleiste"><div class="tabs" role="tablist"><button role="tab" id="tab-roles" aria-selected="true">Rollen</button><button role="tab" id="tab-ideas" aria-selected="false">Ideenpool</button></div>
+<div id="panel-roles">
+ <h2 style="margin-top:0">Auf den Tasten</h2><p id="cast-hint"></p><div id="assigned"></div><button id="as-before" hidden>Wie in der Szene davor</button>
+ <h2>Weitere Rollen</h2><div id="others"></div>
+ <input id="new-role" placeholder="Neue Rolle, dann Eingabetaste" aria-label="Neue Rolle anlegen" autocomplete="off" spellcheck="false">
+</div>
+<div id="panel-ideas" hidden><p>Was in der Szene passieren soll</p>
 <label><input type="checkbox"><span>Elmar will umkehren, Darius nicht. Beide hören das Klopfen, aber jeder erklärt es anders.</span></label>
 <label><input type="checkbox"><span>Das Klopfen antwortet, als Darius dreimal gegen den Fels schlägt.</span></label>
 <label><input type="checkbox"><span>Mara meldet sich über Funk. Sie steht oben und hört es auch.</span></label>
-<label><input type="checkbox"><span>Die Lampe geht aus. Schluss der Szene im Dunkeln.</span></label></aside>
+<label><input type="checkbox"><span>Die Lampe geht aus. Schluss der Szene im Dunkeln.</span></label></div></aside>
 <footer id="dock">
  <div id="say"><i id="dot"></i><div id="level" aria-hidden="true"><i></i></div><span id="status" role="status"></span></div>
  <div class="keys" id="roles"></div><div class="keys" id="kinds"></div>
- <div class="row"><select id="mic" aria-label="Mikrofon" hidden></select><button id="undo" disabled>Letzten Take zurücknehmen</button></div>
+ <div class="row"><select id="mic" aria-label="Mikrofon" hidden></select><button id="undo" disabled>Letzten Take zurücknehmen</button><button id="stop"><b>Beenden</b> · Leertaste</button><button id="resume" class="main" hidden>Weiter diktieren</button></div>
 </footer>
 <div id="start"><div>
- <h1>So könnte Diktieren aussehen</h1>
- <ul><li>Dein Text erscheint schon beim Sprechen, direkt im Skript an der Schreibstelle.</li><li>Die Schreibstelle bleibt immer auf gleicher Höhe. Darüber siehst du, was zuletzt gesagt wurde.</li><li>Unten liegen die Rollen der Szene auf den Tasten. Die umrandete ist wahrscheinlich als Nächste dran.</li></ul>
- <p id="progress-text">Mit Mikrofon wird Whisper benutzt. Es liegt noch vom Test auf diesem Rechner, falls du es nicht entfernt hast.</p><progress id="bar" max="100" value="0" hidden></progress>
+ <h1>Diktieren</h1>
+ <p>Halte die Taste einer Rolle gedrückt, sprich und lass los. Dein Text erscheint schon beim Sprechen an der Schreibstelle im Skript.</p>
+ <div id="model"><p><strong>Spracherkennung auf deinem Rechner</strong></p>
+ <p id="model-text"></p><p><button id="remove" hidden>Whisper entfernen</button></p></div>
+ <p id="progress-text" role="status"></p><progress id="bar" max="100" value="0" hidden></progress>
  <div class="row"><button id="with" class="main">Mit Mikrofon ausprobieren</button><button id="look">Nur ansehen, ohne Mikrofon</button></div>
 </div></div>
-<script type="module" src="entwurf.js?v=2"></script>
+<script type="module" src="entwurf.js?v=3"></script>
 </body>
 </html>
