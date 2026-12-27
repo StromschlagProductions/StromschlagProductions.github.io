@@ -81,7 +81,15 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;border-bottom:1
  <p class="muted">Füge das kopierte Ergebnis in unseren Chat ein, dann werte ich es aus.</p>
 </section>
 <div id="takes"></div>
+
+<section id="stored" hidden>
+ <h2>Aufräumen</h2>
+ <p>Whisper liegt im Speicher von Chrome auf diesem Rechner und bleibt dort, bis du es entfernst. Belegt: <strong id="size"></strong></p>
+ <div class="row"><button id="remove">Whisper von diesem Rechner entfernen</button></div>
+ <p class="muted" style="margin-top:12px">Der Knopf löscht nur Whisper. Deine STROMSCRIPT-Skripte bleiben erhalten. Bitte nicht über „Websitedaten löschen“ in Chrome gehen, denn das träfe auch die Skripte.</p>
+</section>
+<p id="removed" role="status"></p>
 </main>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

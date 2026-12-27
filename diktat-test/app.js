@@ -99,7 +99,7 @@ function prepareWhisper() {
   worker.onmessage = ({ data }) => {
     if (data.type === 'progress') { bar.value = data.loaded / data.total * 100; state('whisper', 'busy', `Wird geladen: ${Math.round(data.loaded / 1e6)} von ${Math.round(data.total / 1e6)} MB`); }
     if (data.type === 'warm') { bar.hidden = true; state('whisper', 'busy', 'Geladen, wird gestartet …'); }
-    if (data.type === 'ready') { bar.hidden = true; whisper = data.name; settled.whisper = true; state('whisper', 'ready', `Bereit (${data.name})`); if (data.problem) console.warn(data.problem); ready(); }
+    if (data.type === 'ready') { bar.hidden = true; whisper = data.name; settled.whisper = true; void stored(); state('whisper', 'ready', `Bereit (${data.name})`); if (data.problem) console.warn(data.problem); ready(); }
     if (data.type === 'failed') { bar.hidden = true; settled.whisper = true; state('whisper', 'error', 'Whisper läuft auf diesem Rechner nicht: ' + data.problem); ready(); }
     if (data.type === 'text') { const take = waiting.get(data.id); waiting.delete(data.id); if (take) show(take, 'whisper', data); }
   };
@@ -218,3 +218,19 @@ function wav(samples) {
   return new Blob([view], { type: 'audio/wav' });
 }
 async function playProbe() { const buffer = await context.decodeAudioData(await (await fetch('probe.wav')).arrayBuffer()); const node = context.createBufferSource(); node.buffer = buffer; node.connect(source); node.start(); }
+
+/* ---------- Clean up: only the cache of the speech model, never STROMSCRIPT ---------- */
+const MODEL_CACHE = 'transformers-cache';
+async function stored() {
+  if (!await caches.has(MODEL_CACHE)) { $('stored').hidden = true; return; }
+  const cache = await caches.open(MODEL_CACHE); let size = 0;
+  for (const request of await cache.keys()) { const answer = await cache.match(request); size += Number(answer?.headers.get('content-length')) || 0; }
+  $('size').textContent = size ? `rund ${Math.max(1, Math.round(size / 1e6))} MB` : 'Größe unbekannt'; $('stored').hidden = false;
+}
+$('remove').onclick = async () => {
+  $('remove').disabled = true; worker?.terminate(); worker = undefined; whisper = false; waiting.clear();
+  await caches.delete(MODEL_CACHE); await stored(); $('remove').disabled = false;
+  $('removed').textContent = 'Whisper ist von diesem Rechner entfernt. Beim nächsten „Vorbereiten“ wird es neu geladen.';
+  if ($('whisper-state').dataset.state) state('whisper', 'error', 'Entfernt. Zum Weitertesten die Seite neu laden.');
+};
+void stored();
