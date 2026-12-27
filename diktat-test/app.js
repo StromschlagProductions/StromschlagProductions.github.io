@@ -63,7 +63,7 @@ async function prepareChrome() {
     try {
       if (await Recognition.available(wish) === 'unavailable') continue;
       state('chrome', 'busy', 'Deutsches Sprachpaket wird geladen …');
-      if (await Recognition.install(wish)) { chrome = 'local'; state('chrome', 'ready', 'Bereit, arbeitet auf diesem Rechner'); return; }
+      if (await Recognition.install(wish)) { chrome = 'local'; $('cloud').parentElement.hidden = true; state('chrome', 'ready', 'Bereit, arbeitet auf diesem Rechner'); return; }
     } catch (error) { console.warn('Chrome', quality, error); }
   }
   chromeMissing('Das deutsche Sprachpaket ließ sich hier nicht laden.');
@@ -118,7 +118,10 @@ $('prepare').onclick = async () => {
     $('prepare').disabled = false; $('prepare').textContent = 'Mikrofon noch mal versuchen';
     $('now').textContent = ''; alertLine(error.name === 'NotFoundError' ? 'Es wurde kein Mikrofon gefunden.' : 'Das Mikrofon ist nicht freigegeben. Klicke links neben der Adresse auf das Symbol und erlaube es.'); return;
   }
-  alertLine(''); $('prepare').hidden = true; await pack; settled.chrome = true; ready();
+  alertLine(''); $('prepare').hidden = true; 
+  // A language pack that never arrives must not hold up the test. It joins in as soon as it is there.
+  const slow = setTimeout(() => { settled.chrome = true; chromeMissing('Das Sprachpaket lädt noch. Du kannst schon anfangen, Chrome kommt dazu, sobald es da ist.'); state('chrome', 'busy', $('chrome-state').querySelector('span').textContent); ready(); }, query.has('probe') ? 5000 : 60000);
+  await pack; clearTimeout(slow); settled.chrome = true; ready();
 };
 function alertLine(text) { let p = $('mic-error'); if (!p) { p = make('p', $('setup')); p.id = 'mic-error'; p.role = 'alert'; } p.textContent = text; }
 function ready() { if (source && settled.chrome && settled.whisper && (chrome || whisper)) { const first = $('speak').hidden; $('speak').hidden = false; if (first) { prompt(); $('speak').scrollIntoView({ behavior: 'smooth' }); } } }
