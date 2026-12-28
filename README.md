@@ -20,3 +20,7 @@ Die Homepage verwendet bevorzugt **Segoe UI**. In `index.html` steht `'Segoe UI'
 Auf Geräten ohne installierte Segoe UI wird die jeweilige Systemschrift als Ersatz verwendet. Die Seite lädt dafür keine externe Schriftdatei.
 
 Die geprüften Versionen werden je Produkt in `assets/live-series.json` festgehalten; ein späterer Generatorlauf ohne Überschreibung verwendet diese Werte und setzt Stromvoice nicht auf v1.0 zurück. `--product-tag` aktualisiert gezielt ein Produkt, die drei anderen Live-Series-Produkte bleiben auf ihren bisherigen Versionen. Das Browser-Skript verwirft ältere API-Versionen gegenüber dem verifizierten statischen Kartenstand; der neue Script-Query verhindert die Wiederverwendung einer älteren Cache-Fassung. Der Windows-Paketstandard von 1.1 (nur Plugin-Ordner, Lizenz-/Source-Hinweise darin) wird zusätzlich zu den historischen 1.0-Paketen unterstützt und weiter geprüft.
+
+## STROMSCRIPT-Veröffentlichung prüfen
+
+Nach erfolgreicher App-, Erweiterungskatalog- und Homepage-Veröffentlichung führt der manuell gestartete Ablauf **STROMSCRIPT public homepage verification** ausschließlich lesende HTTPS-Prüfungen aus. `program_commit` ist der tatsächliche veröffentlichte Appcommit. Er kontrolliert die Versionsangaben auf Start-/Produktseite, The Archives und `Stromscript/build-info.json`; der JSON-Nachweis liegt im Workflowartefakt. Der Ablauf baut oder veröffentlicht keine Website.

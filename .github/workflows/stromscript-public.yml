@@ -1,0 +1,27 @@
+name: STROMSCRIPT public homepage verification
+on:
+  workflow_dispatch:
+    inputs:
+      program_commit:
+        description: Exact already deployed STROMSCRIPT program commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify public homepage, product page and actual app identity
+        env:
+          PROGRAM_COMMIT: ${{ inputs.program_commit }}
+        run: python3 scripts/check_stromscript_public.py --commit "$PROGRAM_COMMIT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: STROMSCRIPT-public-homepage
+          path: public-check/stromscript.json
