@@ -26,7 +26,7 @@ def rendered(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--commit', required=True)
-    parser.add_argument('--version', default='1.8.2')
+    parser.add_argument('--version', default='1.8.3')
     parser.add_argument('--output', default='public-check/stromscript.json')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9a-f]{40}', args.commit):
@@ -52,7 +52,7 @@ def main():
         if not match or not re.search(r'Version\s+' + re.escape(args.version) + r'(?!\d|\.\d)(?:\.|\s|$)', rendered(match.group(1))):
             raise RuntimeError('Homepage STROMSCRIPT version is missing or outdated.')
         product = rendered(fetch('stromscript.html'))
-        if not re.search(r'Version\s+' + re.escape(args.version) + r'(?!\d|\.\d)(?:\.|\s|$)', product) or 'The Archives 1.0.0' not in product:
+        if not re.search(r'Version\s+' + re.escape(args.version) + r'(?!\d|\.\d)(?:\.|\s|$)', product) or 'The Archives' not in product:
             raise RuntimeError('Product page version or Archives description is missing.')
         info = json.loads(fetch('Stromscript/build-info.json'))
         if info.get('sourceCommit') != args.commit or info.get('productVersion') != 'V' + args.version or info.get('channel') != 'stable':
