@@ -26,7 +26,7 @@ def rendered(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--commit', required=True)
-    parser.add_argument('--version', default='1.8')
+    parser.add_argument('--version', default='1.8.2')
     parser.add_argument('--output', default='public-check/stromscript.json')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9a-f]{40}', args.commit):
